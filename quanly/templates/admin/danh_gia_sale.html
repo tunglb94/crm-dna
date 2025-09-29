@@ -1,0 +1,56 @@
+{% extends "admin/base_site.html" %}
+{% load static custom_filters %}
+
+{% block content %}
+<div id="content-main">
+  <h1>{{ title }}</h1>
+
+  <form method="get" action="">
+    <div class="form-row">
+      <div>
+        <label for="start_date">Từ ngày:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ start_date }}">
+      </div>
+      <div>
+        <label for="end_date">Đến ngày:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ end_date }}">
+      </div>
+    </div>
+    <input type="submit" value="Lọc">
+  </form>
+  <hr>
+
+  <div class="module">
+    <table>
+      <thead>
+        <tr>
+          <th>Nhân viên Sale</th>
+          <th>Tổng số khách</th>
+          <th>Số khách mua</th>
+          <th>Số khách không mua</th>
+          <th>Tỷ lệ chốt đơn</th>
+          <th>Tổng doanh thu (VNĐ)</th>
+          <th>Đơn hàng trung bình (VNĐ)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for stat in sale_stats %}
+        <tr>
+          <td><strong>{{ stat.name }}</strong></td>
+          <td>{{ stat.total_customers|currency_format }}</td>
+          <td style="color: green;">{{ stat.customers_purchased|currency_format }}</td>
+          <td style="color: orange;">{{ stat.customers_not_purchased|currency_format }}</td>
+          <td>{{ stat.closing_rate }}</td>
+          <td>{{ stat.total_revenue|currency_format }}</td>
+          <td>{{ stat.avg_order_value|currency_format }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="7">Không có dữ liệu trong khoảng thời gian đã chọn.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

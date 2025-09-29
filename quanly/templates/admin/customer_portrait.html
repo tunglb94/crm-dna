@@ -1,0 +1,149 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<div id="content-main">
+  <h1>{{ title }}</h1>
+
+  <form method="get" action="">
+    <div class="form-row">
+      <div>
+        <label for="start_date">Từ ngày:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ start_date }}">
+      </div>
+      <div>
+        <label for="end_date">Đến ngày:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ end_date }}">
+      </div>
+    </div>
+    <input type="submit" value="Lọc">
+  </form>
+  <hr>
+
+  <h2>Tổng quan: Có <strong>{{ total_customers }}</strong> khách hàng mới trong khoảng thời gian đã chọn.</h2>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    
+    <div class="module" style="flex: 1; min-width: 300px;">
+      <table>
+        <caption>Thống kê theo Vị trí</caption>
+        <thead>
+          <tr>
+            <th>Tỉnh/Thành phố</th>
+            <th>Số lượng</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in location_stats %}
+          <tr>
+            <td>{{ item.tinh_thanh_display|default:"(Trống)" }}</td>
+            <td>{{ item.total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="module" style="flex: 1; min-width: 300px;">
+        <table>
+          <caption>Thống kê theo Bệnh lý</caption>
+          <thead>
+            <tr>
+              <th>Bệnh lý</th>
+              <th>Số lượng</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in benh_ly_stats %}
+            <tr>
+              <td>{{ item.benh_ly_chinh_display|default:"(Trống)" }}</td>
+              <td>{{ item.total }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    <div class="module" style="flex: 1; min-width: 300px;">
+        <table>
+          <caption>Thống kê theo Nguồn</caption>
+          <thead>
+            <tr>
+              <th>Nguồn</th>
+              <th>Số lượng</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in source_stats %}
+            <tr>
+              <td>{{ item.nguon|default:"(Trống)" }}</td>
+              <td>{{ item.total }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    <div class="module" style="flex: 1; min-width: 300px;">
+      <table>
+        <caption>Thống kê theo Giới tính</caption>
+        <thead>
+          <tr>
+            <th>Giới tính</th>
+            <th>Số lượng</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in gender_stats %}
+          <tr>
+            <td>{{ item.gioi_tinh|default:"(Trống)" }}</td>
+            <td>{{ item.total }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="module" style="flex: 1; min-width: 300px;">
+        <table>
+          <caption>Thống kê theo Độ tuổi</caption>
+          <thead>
+            <tr>
+              <th>Nhóm tuổi</th>
+              <th>Số lượng</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in age_stats %}
+            <tr>
+              <td>{{ item.age_group }}</td>
+              <td>{{ item.total }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    <div class="module" style="flex: 1; min-width: 300px;">
+        <table>
+          <caption>Thống kê theo Kết quả gọi</caption>
+          <thead>
+            <tr>
+              <th>Kết quả</th>
+              <th>Số lượng</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in result_stats %}
+            <tr>
+              <td>{{ item.ket_qua|default:"(Chưa có)" }}</td>
+              <td>{{ item.total }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      
+  </div>
+</div>
+{% endblock %}

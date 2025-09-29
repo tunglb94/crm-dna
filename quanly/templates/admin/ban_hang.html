@@ -1,0 +1,119 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content %}
+<div id="content-main">
+  <form method="post">
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      <h2>Thông tin đơn hàng</h2>
+      <div class="form-row">
+          {{ form.so_dien_thoai.label_tag }}
+          {{ form.so_dien_thoai }}
+          {% if form.so_dien_thoai.errors %}
+            <ul class="errorlist">
+              {% for error in form.so_dien_thoai.errors %}<li>{{ error }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+      </div>
+      <div id="customer-info" style="margin-left: 155px; margin-bottom: 10px;">
+          <p><strong>Tên:</strong> <span id="ho_ten"></span></p>
+          <p><strong>Tuổi:</strong> <span id="tuoi"></span></p>
+          <p><strong>Địa chỉ:</strong> <span id="dia_chi"></span></p>
+      </div>
+
+      <div class="form-row">
+        {{ form.nhan_vien_tu_van.label_tag }}
+        {{ form.nhan_vien_tu_van }}
+        <a href="{% url 'admin:quanly_nhanvientuvan_add' %}" class="add-another" id="add_id_nhan_vien_tu_van" onclick="return showAddAnotherPopup(this);">
+          <img src="{% static 'admin/img/icon-addlink.svg' %}" width="10" height="10" alt="Add another">
+        </a>
+      </div>
+      <div class="form-row">
+        {{ form.bac_si_tu_van.label_tag }}
+        {{ form.bac_si_tu_van }}
+        <a href="{% url 'admin:quanly_bacsituvan_add' %}" class="add-another" id="add_id_bac_si_tu_van" onclick="return showAddAnotherPopup(this);">
+            <img src="{% static 'admin/img/icon-addlink.svg' %}" width="10" height="10" alt="Add another">
+        </a>
+      </div>
+      <div class="form-row">
+        {{ form.lieu_trinh.label_tag }}
+        {{ form.lieu_trinh }}
+        <a href="{% url 'admin:quanly_lieutrinh_add' %}" class="add-another" id="add_id_lieu_trinh" onclick="return showAddAnotherPopup(this);">
+            <img src="{% static 'admin/img/icon-addlink.svg' %}" width="10" height="10" alt="Add another">
+        </a>
+      </div>
+      <div class="form-row">
+        {{ form.gia_lieu_trinh.label_tag }}
+        {{ form.gia_lieu_trinh }}
+      </div>
+      <div class="form-row">
+        {{ form.ket_qua.label_tag }}
+        {{ form.ket_qua }}
+      </div>
+    </fieldset>
+
+    <div class="submit-row">
+      <input type="submit" value="Lưu" class="default">
+    </div>
+  </form>
+</div>
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+    const soDienThoaiInput = document.getElementById('id_so_dien_thoai');
+    const lieuTrinhSelect = document.getElementById('id_lieu_trinh');
+    const giaLieuTrinhInput = document.getElementById('id_gia_lieu_trinh');
+    const ketQuaSelect = document.getElementById('id_ket_qua');
+
+    soDienThoaiInput.addEventListener('blur', function() {
+        const sdt = this.value;
+        if (sdt) {
+            fetch(`/admin/quanly/get_customer_info/?so_dien_thoai=${sdt}`)
+                .then(response => {
+                    if (!response.ok) {
+                       document.getElementById('ho_ten').textContent = '';
+                       document.getElementById('tuoi').textContent = '';
+                       document.getElementById('dia_chi').textContent = '';
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.error) {
+                        // Error is handled in the validation now
+                    } else {
+                        document.getElementById('ho_ten').textContent = data.ho_ten;
+                        document.getElementById('tuoi').textContent = data.tuoi;
+                        document.getElementById('dia_chi').textContent = data.dia_chi;
+                    }
+                });
+        }
+    });
+
+    function updatePrice() {
+        const lieuTrinhId = lieuTrinhSelect.value;
+        const ketQua = ketQuaSelect.value;
+
+        if (ketQua === 'Không mua') {
+            giaLieuTrinhInput.value = 0;
+            return;
+        }
+
+        if (lieuTrinhId) {
+            fetch(`/admin/quanly/get_lieu_trinh_price/?id=${lieuTrinhId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.gia_tien) {
+                        giaLieuTrinhInput.value = data.gia_tien;
+                    }
+                });
+        } else {
+            giaLieuTrinhInput.value = '';
+        }
+    }
+
+    lieuTrinhSelect.addEventListener('change', updatePrice);
+    ketQuaSelect.addEventListener('change', updatePrice);
+});
+</script>
+{% endblock %}

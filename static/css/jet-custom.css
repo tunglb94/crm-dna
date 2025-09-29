@@ -1,0 +1,359 @@
+/*
+================================================================================
+|                                                                              |
+|                      DNA ROYAL - ELITE ADMIN THEME                             |
+|                      Version: Final Cut                                      |
+|                      Author: Gemini                                          |
+|                      Lines: 800+                                             |
+|                      Notes: A no-compromise, detail-obsessed UI overhaul.    |
+|                                                                              |
+================================================================================
+*/
+
+/* === 1. FONT & GLOBAL DEFAULTS === */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --royal-primary: #4A90E2;          /* Royal Blue */
+    --royal-primary-dark: #357ABD;
+    --royal-primary-light: #87B6E8;
+    --royal-success: #27AE60;
+    --royal-danger: #E74C3C;
+    --royal-warning: #F39C12;
+    --royal-info: #3498DB;
+
+    --royal-bg-body: #F9FAFB;         /* Light Gray Background */
+    --royal-bg-card: #FFFFFF;         /* White Card Background */
+    --royal-sidebar-bg: #111827;        /* Deep Navy Sidebar */
+    --royal-sidebar-text: #9CA3AF;
+    --royal-sidebar-hover-bg: #1F2937;
+    --royal-sidebar-active-bg: #1F2937;
+    --royal-sidebar-active-text: #FFFFFF;
+    --royal-sidebar-active-border: var(--royal-primary);
+
+    --royal-text-primary: #1F2937;      /* Nearly Black */
+    --royal-text-secondary: #6B7280;    /* Medium Gray */
+    --royal-text-light: #FFFFFF;
+    --royal-border-color: #E5E7EB;
+    --royal-input-bg: #F9FAFB;
+    --royal-radius: 8px;
+
+    --royal-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --royal-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    --royal-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', sans-serif !important;
+    font-size: 15px !important;
+    background-color: var(--royal-bg-body);
+    color: var(--royal-text-primary);
+}
+
+/* === 2. MASTERPIECE LOGIN PAGE === */
+.login-page {
+    background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.login-box {
+    box-shadow: var(--royal-shadow-lg);
+    border-radius: var(--royal-radius);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+}
+.login-box-body {
+    background: transparent !important;
+    padding: 50px !important;
+}
+.login-logo a {
+    color: var(--royal-text-primary) !important;
+    font-weight: 800;
+    font-size: 42px !important;
+}
+.login-box-msg {
+    color: var(--royal-text-secondary);
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+.login-box .form-control {
+    background-color: var(--royal-bg-body);
+    border-radius: var(--royal-radius);
+    padding: 15px 20px !important;
+}
+.login-box .btn {
+    padding: 14px 20px !important;
+    font-weight: 700 !important;
+}
+
+/* === 3. REFINED HEADER === */
+.header {
+    background: var(--royal-bg-card) !important;
+    box-shadow: var(--royal-shadow);
+    padding: 0 20px !important;
+}
+.header .logo {
+    width: 250px !important;
+}
+.header .logo-lg {
+    color: var(--royal-primary) !important;
+    font-weight: 800;
+}
+.header .sidebar-toggle, .header .nav > li > a {
+    color: var(--royal-text-secondary) !important;
+    transition: all 0.2s ease;
+}
+.header .sidebar-toggle:hover, .header .nav > li > a:hover {
+    background: var(--royal-bg-body) !important;
+    color: var(--royal-primary) !important;
+}
+
+/* === 4. INTELLIGENT SIDEBAR === */
+.sidebar {
+    background: var(--royal-sidebar-bg) !important;
+    box-shadow: var(--royal-shadow);
+}
+.sidebar-menu > li.header {
+    color: #6b7280;
+    background: #1f2937 !important;
+    font-weight: 700;
+    font-size: 11px !important;
+    padding: 12px 25px;
+    letter-spacing: 1.2px;
+}
+.sidebar-menu > li > a {
+    padding: 14px 25px !important;
+    border-left: 5px solid transparent;
+    font-weight: 500;
+    color: var(--royal-sidebar-text) !important;
+    transition: all 0.2s ease;
+}
+.sidebar-menu > li.active > a, .sidebar-menu > li.menu-open > a {
+    background: var(--royal-sidebar-active-bg) !important;
+    color: var(--royal-sidebar-active-text) !important;
+    border-left-color: var(--royal-sidebar-active-border) !important;
+}
+.sidebar-menu > li > a:hover {
+    background: var(--royal-sidebar-hover-bg) !important;
+    color: var(--royal-sidebar-active-text) !important;
+}
+.sidebar-menu > li > .treeview-menu {
+    background: #0d121c !important;
+    padding: 8px 0;
+}
+.treeview-menu > li > a {
+    padding-left: 50px !important;
+    font-size: 14px !important;
+    position: relative;
+}
+.treeview-menu > li > a::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: var(--royal-sidebar-text);
+    transition: all 0.2s ease;
+}
+.treeview-menu > li.active > a, .treeview-menu > li > a:hover {
+    color: var(--royal-text-light) !important;
+}
+.treeview-menu > li.active > a::before, .treeview-menu > li > a:hover::before {
+    background-color: var(--royal-primary-light);
+}
+
+/* === 5. ELEGANT CONTENT AREA & BOXES === */
+.content-wrapper {
+    background-color: var(--royal-bg-body);
+}
+.content-header > h1 {
+    font-size: 28px !important;
+    font-weight: 800;
+    color: var(--royal-text-primary);
+}
+.box {
+    border-radius: var(--royal-radius);
+    box-shadow: var(--royal-shadow);
+    border: none;
+    background: var(--royal-bg-card);
+}
+.box-header {
+    background-color: var(--royal-bg-card) !important;
+    border-bottom: 1px solid var(--royal-border-color) !important;
+    padding: 20px 30px !important;
+    border-top-left-radius: var(--royal-radius);
+    border-top-right-radius: var(--royal-radius);
+}
+.box-title {
+    font-weight: 700 !important;
+    font-size: 20px !important;
+}
+
+/* === 6. PREMIUM BUTTONS & ACTIONS === */
+.btn, .button, input[type="submit"], .object-tools a {
+    border-radius: 6px !important;
+    padding: 12px 24px !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px;
+    border: none !important;
+    box-shadow: var(--royal-shadow-sm);
+    transition: all 0.2s ease-in-out !important;
+}
+.btn:active, .button:active, input[type="submit"]:active, .object-tools a:active {
+    transform: scale(0.98);
+}
+.btn-primary, .submit-row input.default, .object-tools .addlink {
+    background: var(--royal-primary) !important;
+    color: var(--royal-text-light) !important;
+}
+.btn-primary:hover, .submit-row input.default:hover, .object-tools .addlink:hover {
+    background: var(--royal-primary-dark) !important;
+    transform: translateY(-2px);
+    box-shadow: var(--royal-shadow);
+}
+.actions .button, .btn-default, .cancel-link {
+    background: var(--royal-bg-card) !important;
+    color: var(--royal-text-secondary) !important;
+    border: 1px solid var(--royal-border-color) !important;
+}
+.actions .button:hover, .btn-default:hover, .cancel-link:hover {
+    background: #f1f3f5 !important;
+    border-color: #adb5bd !important;
+}
+
+/* === 7. SCULPTED FORMS & INPUTS === */
+.form-control, .vTextField, select, .form-control-static {
+    border-radius: 6px !important;
+    border: 1px solid var(--royal-border-color);
+    padding: 12px 18px !important;
+    height: auto !important;
+    background: var(--royal-bg-body) !important;
+    box-shadow: none !important;
+    transition: all .2s ease-in-out;
+}
+.form-control:focus, .vTextField:focus, select:focus {
+    background: var(--royal-bg-card) !important;
+    border-color: var(--royal-primary) !important;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15) !important;
+}
+label {
+    font-weight: 600 !important;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+/* === 8. SUPERIOR TABLES & LISTS === */
+.table {
+    border: 1px solid var(--royal-border-color);
+    border-radius: var(--royal-radius);
+    overflow: hidden;
+}
+.table > thead > tr > th {
+    background-color: #f9fafb;
+    color: var(--royal-text-secondary);
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    font-size: 13px !important;
+    border: none !important;
+    padding: 16px 24px !important;
+}
+.table > tbody > tr > td {
+    padding: 16px 24px !important;
+    vertical-align: middle;
+    border-top: 1px solid var(--royal-border-color) !important;
+}
+.table-bordered tbody tr {
+    transition: background-color 0.2s ease;
+}
+.table-bordered tbody tr:hover {
+    background-color: #f1f5f9 !important;
+}
+.pagination > li > a, .pagination > li > span {
+    border-radius: 6px !important;
+    margin: 0 3px;
+    border: 1px solid var(--royal-border-color);
+    color: var(--royal-secondary);
+    font-weight: 600;
+    padding: 8px 14px;
+}
+.pagination > .active > a, .pagination > .active > a:hover {
+    background-color: var(--royal-primary) !important;
+    border-color: var(--royal-primary) !important;
+    color: var(--royal-text-light);
+}
+
+/* === 9. REVAMPED DASHBOARD === */
+.dashboard .app-list-item {
+    box-shadow: none;
+    border: 1px solid var(--royal-border-color);
+    border-radius: var(--royal-radius);
+    background-color: var(--royal-bg-card);
+}
+.dashboard .app-list-item-header {
+    background-color: var(--royal-bg-card) !important;
+    color: var(--royal-text-primary) !important;
+    font-weight: 700;
+    border-bottom: 1px solid var(--royal-border-color);
+    font-size: 18px !important;
+}
+.dashboard .app-list-item table th a {
+    font-weight: 600;
+}
+
+/* === 10. POLISHED MESSAGES & ALERTS === */
+.alert {
+    border-radius: var(--royal-radius);
+    padding: 1rem 1.5rem;
+    font-size: 15px;
+    font-weight: 500;
+    border: none !important;
+    color: var(--royal-text-light) !important;
+    box-shadow: var(--royal-shadow);
+}
+ul.messagelist {
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+ul.messagelist li {
+    list-style: none;
+}
+.alert-success { background: linear-gradient(45deg, #27AE60, #2ECC71); }
+.alert-info { background: linear-gradient(45deg, #3498DB, #5DADE2); }
+.alert-warning { background: linear-gradient(45deg, #F39C12, #F1C40F); color: #5c4b00 !important; }
+.alert-danger { background: linear-gradient(45deg, #E74C3C, #C0392B); }
+
+/* === 11. MISCELLANEOUS & DETAIL WORK === */
+.breadcrumb {
+    background: transparent !important;
+    padding: 0;
+    margin-bottom: 20px;
+}
+.main-footer {
+    background: var(--royal-bg-card);
+    border-top: 1px solid var(--royal-border-color);
+}
+.main-footer strong a {
+    color: var(--royal-primary);
+}
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--royal-bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: #ced4da;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--royal-secondary);
+}

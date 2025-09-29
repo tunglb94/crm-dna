@@ -1,0 +1,130 @@
+{% extends "admin/base_site.html" %}
+{% load static humanize custom_filters %}
+
+{% block content %}
+<div id="content-main">
+  <h1>{{ title }}</h1>
+
+  <form method="get" action="">
+    <div class="form-row">
+      <div>
+        <label for="start_date">Từ ngày:</label>
+        <input type="date" id="start_date" name="start_date" value="{{ start_date }}">
+      </div>
+      <div>
+        <label for="end_date">Đến ngày:</label>
+        <input type="date" id="end_date" name="end_date" value="{{ end_date }}">
+      </div>
+    </div>
+    <input type="submit" value="Lọc">
+  </form>
+  <hr>
+
+  <h2>Tổng quan</h2>
+  <div style="display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap;">
+      <div class="module" style="padding: 15px;">
+          <h3>Tổng Doanh số (Đơn hàng "Mua")</h3>
+          <p style="font-size: 24px; font-weight: bold; color: #417690;">
+            {{ tong_quan.total_revenue|default:0|currency_format }} VNĐ
+          </p>
+      </div>
+      <div class="module" style="padding: 15px;">
+          <h3>Tổng Dịch Vụ Bán Ra (Đơn hàng "Mua")</h3>
+          <p style="font-size: 24px; font-weight: bold; color: #417690;">
+            {{ tong_quan.total_services|default:0|currency_format }}
+          </p>
+      </div>
+  </div>
+
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    
+    <div class="module" style="flex: 1; min-width: 300px;">
+      <table>
+        <caption>Thống kê Kết quả</caption>
+        <thead>
+          <tr>
+            <th>Kết quả</th>
+            <th>Số lượng</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in ket_qua_stats %}
+          <tr>
+            <td>{{ item.ket_qua|default:"(Chưa có)" }}</td>
+            <td>{{ item.count|currency_format }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="module" style="flex: 1; min-width: 300px;">
+        <table>
+          <caption>Doanh số theo Nguồn Khách Hàng</caption>
+          <thead>
+            <tr>
+              <th>Nguồn</th>
+              <th>Số lượng</th>
+              <th>Doanh số (VNĐ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in revenue_by_source %}
+            <tr>
+              <td>{{ item.khach_hang__nguon|default:"(Không xác định)" }}</td>
+              <td>{{ item.count|currency_format }}</td>
+              <td>{{ item.total_revenue|currency_format }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    <div class="module" style="flex: 1; min-width: 300px;">
+        <table>
+          <caption>Doanh số theo Bác sĩ Tư vấn</caption>
+          <thead>
+            <tr>
+              <th>Bác sĩ</th>
+              <th>Số lượng</th>
+              <th>Doanh số (VNĐ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in revenue_by_doctor %}
+            <tr>
+              <td>{{ item.bac_si_tu_van__ho_ten|default:"(Trống)" }}</td>
+              <td>{{ item.count|currency_format }}</td>
+              <td>{{ item.total_revenue|currency_format }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    <div class="module" style="flex: 1; min-width: 300px;">
+        <table>
+          <caption>Doanh số theo Nhân viên Tư vấn</caption>
+          <thead>
+            <tr>
+              <th>Nhân viên (Sale)</th>
+              <th>Số lượng</th>
+              <th>Doanh số (VNĐ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for item in revenue_by_consultant %}
+            <tr>
+              <td>{{ item.nhan_vien_tu_van__ho_ten|default:"(Trống)" }}</td>
+              <td>{{ item.count|currency_format }}</td>
+              <td>{{ item.total_revenue|currency_format }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      
+  </div>
+</div>
+{% endblock %}
